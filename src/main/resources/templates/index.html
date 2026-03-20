@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Turrotel - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/header-footer.css}">
+    <link rel="stylesheet" th:href="@{/css/login-modal.css}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a th:href="@{/}"><img th:src="@{/icons/logo2.png}" alt="Logo" style="width: 100%;"></a>
+    </div>
+
+    <nav class="nav">
+        <ul class="menu">
+            <li><a th:href="@{/}">INICIO</a></li>
+            <li>EL HOTEL</li>
+            <li>HABITACIONES</li>
+            <li>GALERIA</li>
+            <li>CONTACTO</li>
+        </ul>
+    </nav>
+
+    <div class="botones-auth">
+        <button class="btn-login">Login</button>
+        <a th:href="@{/registro}"><button class="btn-signup">Sign Up</button></a>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="consulta-container">
+        <h1 class="consulta-titulo">Tu descanso, nuestra pasión</h1>
+        <p class="consulta-subtitulo">Reserva ahora tu experiencia inolvidable en la costa</p>
+
+        <div class="buscador-container">
+            <form class="buscador-form" action="/buscar" method="get">
+                <div class="campo-grupo">
+                    <label class="etiqueta">Entrada</label>
+                    <input type="date" class="entrada-fecha" name="fechaEntrada" th:value="${fechaEntradaBuscada}" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label class="etiqueta">Salida</label>
+                    <input type="date" class="entrada-fecha" name="fechaSalida" th:value="${fechaSalidaBuscada}" required>
+                </div>
+
+                <div class="boton-grupo">
+                    <button type="submit" class="btn-consultar">Consultar Disponibilidad</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div th:if="${habitacionesAgrupadas != null}" style="width: 100%;">
+        <div th:if="${habitacionesAgrupadas.size() == 0}" style="color: white; text-align: center; margin-top: 20px;">
+            <h2>Lo sentimos, no hay habitaciones disponibles para estas fechas.</h2>
+            <p>Prueba seleccionando otro rango de días.</p>
+        </div>
+
+        <div th:if="${habitacionesAgrupadas.size() > 0}" class="tarjetas-container">
+
+            <div th:each="entry : ${habitacionesAgrupadas}" class="tarjeta-habitacion">
+
+                <img th:src="@{'/images/' + ${#strings.toLowerCase(entry.key.name())} + '.jpg'}" alt="Foto Habitación">
+
+                <h3 th:text="${entry.key.nombreVisible}">Tipo Habitación</h3>
+
+                <form th:action="@{/confirmar-reserva}" method="get">
+                    <input type="hidden" name="fechaEntrada" th:value="${fechaEntradaBuscada}">
+                    <input type="hidden" name="fechaSalida" th:value="${fechaSalidaBuscada}">
+
+                    <select name="idHabitacion" required style="width: 80%; margin-bottom: 15px; margin-top:10px; padding: 5px; border-radius: 5px;">
+                        <option value="" disabled selected>Elige variante...</option>
+
+                        <option th:each="hab : ${entry.value}"
+                                th:value="${hab.id}"
+                                th:text="${hab.varianteHabitacion.nombreVisible} + ' - ' + ${hab.precioBase} + '€/noche'">
+                        </option>
+                    </select>
+
+                    <button type="submit" class="btn-consultar" style="width: 80%; margin-bottom: 10px;">RESERVAR</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<div id="loginModal" class="login-overlay">
+    <div class="login-content">
+        <span class="cerrar-login">&times;</span>
+
+        <h2 class="login-titulo">Iniciar Sesión</h2>
+
+        <form class="login-form">
+            <div class="campo-grupo">
+                <label class="etiqueta">Username / Email</label>
+                <input type="email" class="entrada-fecha" placeholder="Introduce tu username o email" required>
+            </div>
+            <div class="campo-grupo" style="margin-top: 15px;">
+                <label class="etiqueta">Contraseña</label>
+                <input type="password" class="entrada-fecha" placeholder="********" required>
+            </div>
+            <div class="boton-grupo" style="margin-top: 25px;">
+                <button type="submit" class="btn-consultar">INICIAR SESIÓN</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

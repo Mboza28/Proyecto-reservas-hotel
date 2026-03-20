@@ -1,0 +1,72 @@
+.registro-ok-overlay {
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.ok-content {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    animation: aparecer 0.3s ease-out;
+    align-items: center;
+}
+
+.ok-titulo{
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+}
+
+.ok-mensaje{
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+}
+
+.btn-aceptar{
+    background-color: #28a745;
+    border: 1px solid #28a745;
+    border-radius: 15px;
+    padding: 10px 20px;
+    align-items: center;
+}
+
+.btn-aceptar:hover{
+    background: #1e8035;
+}
+
+/* La cruz para cerrar */
+.cerrar-registro {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.cerrar-registro:hover{
+    color: #e74c3c;
+}
+
+/* Animación fluida para que no aparezca de golpe */
+@keyframes aparecer {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

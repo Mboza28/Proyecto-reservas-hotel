@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuestras Habitaciones - Turrotel</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background-color: #f4f4f4; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+<h1>Listado de Habitaciones</h1>
+<p>Bienvenido a Turrotel. Estas son nuestras habitaciones disponibles:</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tipo</th>
+        <th>Variante</th>
+        <th>Precio Base</th>
+        <th>Disponibilidad</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="h : ${habitaciones}">
+        <td th:text="${h.id}">1</td>
+        <td th:text="${h.tipoHabitacion.nombreVisible}">Tipo</td>
+        <td th:text="${h.varianteHabitacion.nombreVisible}">Variante</td>
+        <td th:text="${h.precioBase + ' €'}">0.00</td>
+        <td th:text="${h.disponibilidad ? 'Disponible' : 'Ocupada'}">Si/No</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

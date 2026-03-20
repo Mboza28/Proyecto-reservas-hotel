@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Turrotel - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/header-footer.css}">
+    <link rel="stylesheet" th:href="@{/css/login-modal.css}">
+    <link rel="stylesheet" th:href="@{/css/registro.css}">
+    <link rel="stylesheet" th:href="@{/css/registro-modal.css}">
+
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a th:href="@{/}"><img th:src="@{/icons/logo2.png}" alt="Logo" style="width: 100%;"></a>
+    </div>
+
+    <nav class="nav">
+        <ul class="menu">
+            <a th:href="@{/}"><li>INICIO</li></a>
+            <li>EL HOTEL</li>
+            <li>HABITACIONES</li>
+            <li>GALERIA</li>
+            <li>CONTACTO</li>
+        </ul>
+    </nav>
+
+    <div class="botones-auth">
+        <button class="btn-login">Login</button>
+        <a th:href="@{/registro}"><button class="btn-signup">Sign Up</button></a>
+    </div>
+</header>
+
+<main class="main-content">
+    <h2 class="registro-titulo">REGISTRO</h2>
+
+    <form class="registro-form" action="/registro" method="POST">
+        <div class="registro-personal">
+
+            <div class="campo-grupo">
+                <label class="etiqueta">Nº de Identificación (DNI o CIF)</label>
+                <input type="text" name="dni" class="campo-caja" placeholder="Introduce tu nº de identificación" required>
+            </div>
+            <div class="campo-grupo">
+                <label class="etiqueta">Nombre</label>
+                <input type="text" name="nombre" class="campo-caja" placeholder="Introduce tu nombre" required>
+            </div>
+            <div class="campo-grupo">
+                <label class="etiqueta">Apellidos</label>
+                <input type="text" name="apellidos" class="campo-caja" placeholder="Introduce tus apellidos" required>
+            </div>
+            <div class="campo-grupo">
+                <label class="etiqueta">Teléfono</label>
+                <input type="text" name="telefono" class="campo-caja" placeholder="Introduce tu nº de teléfono" required>
+            </div>
+        </div>
+        <div class="registro-usuario">
+            <div class="campo-grupo">
+                <label class="etiqueta">Nombre de Usuario</label>
+                <input type="text" name="username" class="campo-caja" placeholder="Introduce tu nombre de usuario" required>
+            </div>
+            <div class="campo-grupo">
+                <label class="etiqueta">Email</label>
+                <input type="email" name="email" class="campo-caja" placeholder="Introduce tu email" required>
+            </div>
+            <div class="campo-grupo">
+                <label class="etiqueta">Contraseña</label>
+                <input type="password" name="password" class="campo-caja" placeholder="Introduce nueva contraseña" required>
+                <input type="password" name="confirmPassword" class="campo-caja" placeholder="Confirma tu contraseña" required>
+            </div>
+        </div>
+        <div>
+            <button class="btn-envio" type="submit">Registrarse</button>
+        </div>
+    </form>
+
+</main>
+
+<div id="loginModal" class="login-overlay">
+    <div class="login-content">
+        <span class="cerrar-login">&times;</span>
+
+        <h2 class="login-titulo">Iniciar Sesión</h2>
+
+        <form class="login-form">
+            <div class="campo-grupo">
+                <label class="etiqueta">Username / Email</label>
+                    <input type="email" class="entrada-fecha" placeholder="Introduce tu username o email" required>
+            </div>
+            <div class="campo-grupo" style="margin-top: 15px;">
+                <label class="etiqueta">Contraseña</label>
+                <input type="password" class="entrada-fecha" placeholder="********" required>
+            </div>
+            <div class="boton-grupo" style="margin-top: 25px;">
+                <button type="submit" class="btn-consultar">INICIAR SESIÓN</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div id="registroOkModal" class="registro-ok-overlay" th:if="${registroExitoso}">
+    <div class="ok-content">
+        <span class="cerrar-registro"><a th:href="@{/}">&times;</a></span>
+
+        <h2 class="ok-titulo">¡ENHORABUENA!</h2>
+        <h3 class="ok-mensaje">El registro se ha completado con éxito</h3>
+
+            <div class="boton-grupo" style="margin-top: 25px;">
+                 <a th:href="@{/}" class="btn-aceptar">ACEPTAR</a>
+            </div>
+    </div>
+</div>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

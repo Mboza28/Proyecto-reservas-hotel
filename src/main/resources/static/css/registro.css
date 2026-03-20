@@ -1,0 +1,47 @@
+.registro-form{
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.registro-titulo{
+    color:white;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.etiqueta{
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.campo-grupo{
+    width: 400px;
+}
+
+.campo-caja{
+    margin-top: 5px;
+    margin-bottom: 15px;
+    height: 2.2rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.btn-envio{
+    background: #28a745;
+    font-weight: bold;
+    font-size: 1.1rem;
+    width: 100%;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    height: 2.6rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-envio:hover{
+    background: #1e8035;
+}

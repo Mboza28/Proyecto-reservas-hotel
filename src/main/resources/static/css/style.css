@@ -1,0 +1,167 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    box-sizing: border-box;
+}
+
+.main-content {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    margin-top: 85px;
+    gap: 50px;
+    padding: 100px 40px 40px 40px;
+    align-items: center;
+}
+
+.consulta-container {
+    text-align: center;
+    color: white; /* Asumiendo que va sobre el fondo oscuro que pusimos antes */
+    width: 100%;
+    max-width: 900px;
+}
+
+.consulta-titulo {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.consulta-subtitulo {
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+/* La caja blanca del buscador */
+.buscador-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Sombra elegante */
+    color: #333; /* Texto oscuro dentro de la caja blanca */
+}
+
+/* Alineación de los campos en una fila */
+.buscador-form {
+    display: flex;
+    gap: 20px; /* Espacio entre columnas */
+    align-items: flex-end; /* Alinea el botón con los inputs */
+    flex-wrap: wrap;
+}
+
+/* Estilo para cada columna (Entrada, Salida) */
+.campo-grupo {
+    flex: 1; /* Hace que los campos crezcan por igual */
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.etiqueta {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.entrada-fecha {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.entrada-fecha:focus {
+    border-color: #1a73e8; /* Color azul al pinchar */
+}
+
+/* Estilo del botón */
+.boton-grupo {
+    flex: 1;
+}
+
+.btn-consultar {
+    width: 100%;
+    padding: 13px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-consultar:hover {
+    background-color: #0056b3;
+}
+
+.tarjetas-container{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.tarjeta-habitacion {
+    background: white;
+    border-radius: 10px;
+    height: 30vh;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    align-items: center;
+    text-align: center;
+    padding-bottom: 20px;
+    max-width: 400px;
+}
+
+.tarjeta-habitacion img {
+    width: 100%;
+    height: 55%;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+}
+
+.tarjeta-habitacion p{
+    height: 9%;
+    margin: 15px 0 0 10px;
+}
+
+.precio{
+    height: 5%;
+    margin: 15px 0 0 10px;
+}
+
+.tarjeta-habitacion h3 {
+    color: #333;
+    margin: 10px 0 0 0; /* Un poco de separación con la imagen */
+    font-size: 1.1em;
+    height: 5%;
+}
+
+.btn-reservar {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-reservar:hover{
+    background: #1e8035;
+}
+

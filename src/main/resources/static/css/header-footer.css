@@ -1,0 +1,56 @@
+/* Encabezado: Logo - Titulo - Botones */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background: white;
+    border-bottom: 1px solid #ccc;
+}
+
+.menu{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style-type: none;
+    font-size: 1.2em;
+}
+
+.menu li{
+    cursor: pointer;
+}
+
+a:link, a:visited, a:hover, a:active{
+    color: black;
+    text-decoration: none;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+}
+
+.botones-auth button {
+    margin-left: 10px;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn-login, .btn-signup {
+    background: #1a73e8;
+    color: #FFFFFF;
+    border: 1px solid #1a73e8;
+    transition: background 0.3s ease;
+}
+
+.btn-login:hover, .btn-signup:hover {
+    background: #0056b3;
+    color: white;
+}
